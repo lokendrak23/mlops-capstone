@@ -1,0 +1,29 @@
+name: MLOps Quality Control
+
+# 1. When should the robot wake up?
+on:
+  push:
+    branches: [ "main" ]
+
+# 2. What should the robot do?
+jobs:
+  test-model:
+    runs-on: ubuntu-latest # The robot's operating system
+    
+    steps:
+    - name: Check out the repository code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12' # Matching your local version!
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest
+
+    - name: Run the Quality Control Inspector
+      run: |
+        pytest
